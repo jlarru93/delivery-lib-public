@@ -1,0 +1,1 @@
+{"version":3,"file":"sqs.strategy.js","sourceRoot":"","sources":["../../../../libs/delivery-lib/src/sqs/sqs.strategy.ts"],"names":[],"mappings":";;;AACA,yDAAwE;AAExE,MAAa,WAAY,SAAQ,sBAAM;IAKnC,KAAK,CAAC,MAAM,CAAC,QAAoB;QAC7B,OAAO,CAAC,GAAG,CAAC,QAAQ,CAAC,CAAA;QACrB,QAAQ,EAAE,CAAA;IACd,CAAC;IAKD,KAAK;QACD,OAAO,CAAC,GAAG,CAAC,OAAO,CAAC,CAAC;IACzB,CAAC;CACJ;AAhBD,kCAgBC"}

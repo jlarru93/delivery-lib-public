@@ -1,0 +1,20 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.UserToken = exports.getUserFromToken = void 0;
+const jwt_decode_1 = require("jwt-decode");
+const getUserFromToken = (token) => {
+    var _a, _b, _c, _d;
+    const decode = (0, jwt_decode_1.default)(token);
+    const userToken = {
+        id: (_a = decode === null || decode === void 0 ? void 0 : decode.id) !== null && _a !== void 0 ? _a : -1,
+        name: (_b = decode === null || decode === void 0 ? void 0 : decode.name) !== null && _b !== void 0 ? _b : "-",
+        type: (_c = decode === null || decode === void 0 ? void 0 : decode.userType) !== null && _c !== void 0 ? _c : "-",
+        zoneIds: (_d = decode === null || decode === void 0 ? void 0 : decode.zoneIds) !== null && _d !== void 0 ? _d : ""
+    };
+    return userToken;
+};
+exports.getUserFromToken = getUserFromToken;
+class UserToken {
+}
+exports.UserToken = UserToken;
+//# sourceMappingURL=index.js.map

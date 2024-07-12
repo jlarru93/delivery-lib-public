@@ -1,0 +1,20 @@
+export declare const defultListEmpty: (list: any[], defaultVal: any) => any[];
+export declare const getTimestamp: (dia: any, hora: any, minuto: any, segundo: any, zonaHoraria: any) => number;
+export declare const formatReferenceProduct: (reference: string, lenght: number) => string;
+export declare const getInfoUpdateDataDatalog: (key: string, valuePrevious: any, valueNew: any) => {
+    keyPrevious: string;
+    keyNew: string;
+    valuePrevious: any;
+    valueNew: any;
+};
+export declare const getInfoUpdateHeaderDatalog: (key: string, valuePrevious: any, valueNew: any) => {
+    keyPrevious: any;
+    keyNew: any;
+    valuePrevious: any;
+    valueNew: any;
+} | {
+    keyPrevious: any;
+    valuePrevious: any;
+    keyNew?: undefined;
+    valueNew?: undefined;
+};
