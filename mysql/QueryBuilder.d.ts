@@ -1,4 +1,2 @@
-import { FilterDao } from './data';
-export declare class QueryBuilder {
-    static buildSelectQuery(tableName: string, filterRequest: FilterDao): string;
-}
+import { FilterDao } from "./data";
+export declare const buildSelectQuery: (tableName: string, filterRequest: FilterDao) => string;

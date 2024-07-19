@@ -12,7 +12,6 @@ const mysqlConnectWriter_1 = require("./mysqlConnectWriter");
 const mysqlConnectReader_1 = require("./mysqlConnectReader");
 const config_1 = require("@nestjs/config");
 const app_properties_1 = require("../app.properties");
-const QueryBuilder_1 = require("./QueryBuilder");
 let MysqlModule = class MysqlModule {
 };
 exports.MysqlModule = MysqlModule;
@@ -26,13 +25,11 @@ exports.MysqlModule = MysqlModule = __decorate([
         ],
         providers: [
             mysqlConnectReader_1.MysqlConfigReader,
-            mysqlConnectWriter_1.MysqlConfigWriter,
-            QueryBuilder_1.QueryBuilder
+            mysqlConnectWriter_1.MysqlConfigWriter
         ],
         exports: [
             mysqlConnectReader_1.MysqlConfigReader,
-            mysqlConnectWriter_1.MysqlConfigWriter,
-            QueryBuilder_1.QueryBuilder
+            mysqlConnectWriter_1.MysqlConfigWriter
         ]
     })
 ], MysqlModule);

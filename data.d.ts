@@ -75,7 +75,7 @@ export interface ObjectResponse<T> {
 }
 export interface FilterFieldRequest {
     field: string;
-    value: string;
+    value: string | number | boolean | Date;
     condition?: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like';
 }
 export interface SortFieldRequest {
