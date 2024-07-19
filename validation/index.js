@@ -15,4 +15,5 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./joi-validation.pipe"), exports);
+__exportStar(require("./filter.validation"), exports);
 //# sourceMappingURL=index.js.map
