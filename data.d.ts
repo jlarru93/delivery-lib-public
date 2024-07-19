@@ -73,3 +73,21 @@ export interface ObjectResponse<T> {
     meta: MetaData;
     data: T;
 }
+
+interface FilterFieldRequest {
+    field: string;
+    value: string;
+}
+
+interface SortFieldRequest {
+    field: string;
+    order: 'asc' | 'desc';
+}
+
+interface FilterResquest {
+    filters?: FilterFieldRequest[];
+    sorts?: SortFieldRequest[];
+    page?: number;
+    size?:number;
+    limit?: number;
+}
