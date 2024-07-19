@@ -73,21 +73,20 @@ export interface ObjectResponse<T> {
     meta: MetaData;
     data: T;
 }
-
-interface FilterFieldRequest {
+export interface FilterFieldRequest {
     field: string;
     value: string;
+    condition?: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like';
 }
-
-interface SortFieldRequest {
+export interface SortFieldRequest {
     field: string;
     order: 'asc' | 'desc';
 }
-
-interface FilterResquest {
+export interface FilterRequest {
     filters?: FilterFieldRequest[];
     sorts?: SortFieldRequest[];
     page?: number;
-    size?:number;
+    size?: number;
     limit?: number;
+    fields?: string[];
 }
