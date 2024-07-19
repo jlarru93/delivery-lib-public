@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildSelectQuery = void 0;
 const buildSelectQuery = (tableName, filterRequest) => {
-    const { filters, sorts, page, size, limit, fields } = filterRequest;
+    const { filters, sorts, groupBy, page, size, limit, fields } = filterRequest;
     let query = 'SELECT ';
     if (fields && fields.length > 0) {
         query += fields.join(', ');
@@ -32,12 +32,26 @@ const buildSelectQuery = (tableName, filterRequest) => {
                 case 'like':
                     query += ` AND ${filter.field} LIKE '%${filter.value}%'`;
                     break;
+                case 'between':
+                    if (Array.isArray(filter.value)) {
+                        query += ` AND ${filter.field} BETWEEN ${filter.value[0]} AND ${filter.value[1]}`;
+                    }
+                    break;
+                case 'in':
+                    if (Array.isArray(filter.value)) {
+                        const inValues = filter.value.map(val => `'${val}'`).join(', ');
+                        query += ` AND ${filter.field} IN (${inValues})`;
+                    }
+                    break;
                 case 'eq':
                 default:
                     query += ` AND ${filter.field} = '${filter.value}'`;
                     break;
             }
         });
+    }
+    if (groupBy && groupBy.length > 0) {
+        query += ` GROUP BY ${groupBy.join(', ')}`;
     }
     if (sorts) {
         const sortQuery = sorts.map(sort => `${sort.field} ${sort.order.toUpperCase()}`).join(', ');

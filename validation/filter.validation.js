@@ -4,8 +4,8 @@ exports.FilterRequestValidation = exports.SortFieldValidation = exports.FilterFi
 const joi_1 = require("joi");
 exports.FilterFieldValidation = joi_1.default.object({
     field: joi_1.default.string().required(),
-    value: joi_1.default.alternatives().try(joi_1.default.string(), joi_1.default.number(), joi_1.default.boolean(), joi_1.default.date()).required(),
-    condition: joi_1.default.string().valid('eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like').optional()
+    value: joi_1.default.alternatives().try(joi_1.default.string(), joi_1.default.number(), joi_1.default.array().items(joi_1.default.alternatives().try(joi_1.default.string(), joi_1.default.number()))).required(),
+    condition: joi_1.default.string().valid('eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'between', 'in').optional()
 });
 exports.SortFieldValidation = joi_1.default.object({
     field: joi_1.default.string().required(),
@@ -14,6 +14,7 @@ exports.SortFieldValidation = joi_1.default.object({
 exports.FilterRequestValidation = joi_1.default.object({
     filters: joi_1.default.array().items(exports.FilterFieldValidation).optional(),
     sorts: joi_1.default.array().items(exports.SortFieldValidation).optional(),
+    groupBy: joi_1.default.array().items(joi_1.default.string()).optional(),
     page: joi_1.default.number().integer().min(1).optional(),
     size: joi_1.default.number().integer().min(1).optional(),
     limit: joi_1.default.number().integer().min(1).optional(),
