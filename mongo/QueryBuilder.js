@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.buildSelectQuery = void 0;
-const buildSelectQuery = (filterRequest) => {
+exports.buildSelectQueryMongo = void 0;
+const buildSelectQueryMongo = (filterRequest) => {
     const { filters, sorts, groupBy, page, size, limit, fields } = filterRequest;
     const query = {};
     const projection = {};
@@ -60,5 +60,5 @@ const buildSelectQuery = (filterRequest) => {
     }
     return { query, projection, options };
 };
-exports.buildSelectQuery = buildSelectQuery;
+exports.buildSelectQueryMongo = buildSelectQueryMongo;
 //# sourceMappingURL=QueryBuilder.js.map
