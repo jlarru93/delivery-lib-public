@@ -18,3 +18,7 @@ export declare const getInfoUpdateHeaderDatalog: (key: string, valuePrevious: an
     keyNew?: undefined;
     valueNew?: undefined;
 };
+export declare const arrayToString: (array: {
+    id: number;
+    name: string;
+}[]) => string;

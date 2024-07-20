@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getInfoUpdateHeaderDatalog = exports.getInfoUpdateDataDatalog = exports.formatReferenceProduct = exports.getTimestamp = exports.defultListEmpty = void 0;
+exports.arrayToString = exports.getInfoUpdateHeaderDatalog = exports.getInfoUpdateDataDatalog = exports.formatReferenceProduct = exports.getTimestamp = exports.defultListEmpty = void 0;
 const defultListEmpty = (list, defaultVal) => {
     if (list == null || list.length === 0) {
         return list = [defaultVal];
@@ -58,4 +58,10 @@ const getInfoUpdateHeaderDatalog = (key, valuePrevious, valueNew) => {
     }
 };
 exports.getInfoUpdateHeaderDatalog = getInfoUpdateHeaderDatalog;
+const arrayToString = (array) => {
+    const sortedCategories = array.slice().sort((a, b) => a.id - b.id);
+    const orderedNames = sortedCategories.map(category => category.name).join(', ');
+    return orderedNames;
+};
+exports.arrayToString = arrayToString;
 //# sourceMappingURL=index.js.map
