@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.validZoneId = exports.arrayToString = exports.getInfoUpdateHeaderDatalog = exports.getInfoUpdateDataDatalog = exports.formatReferenceProduct = exports.getTimestamp = exports.defultListEmpty = void 0;
-const data_1 = require("compile/delivery-lib/data");
+const data_1 = require("../data");
 const responseApi_1 = require("../responseApi");
 const defultListEmpty = (list, defaultVal) => {
     if (list == null || list.length === 0) {
