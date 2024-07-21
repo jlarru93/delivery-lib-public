@@ -16,12 +16,12 @@ let SettingDynamoRepository = class SettingDynamoRepository {
     constructor() {
         this.dynamo = new client_dynamodb_1.DynamoDBClient();
     }
-    async getParameter(parameterName) {
+    async getParameter(parameterName, order) {
         var params = {
             TableName: "Parameters",
             Key: {
                 'name': { S: parameterName },
-                'order': { S: '0' }
+                'order': { S: order !== null && order !== void 0 ? order : '0' }
             }
         };
         const command = new client_dynamodb_1.GetItemCommand(params);
