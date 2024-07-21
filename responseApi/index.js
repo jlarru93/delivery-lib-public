@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.metaDataValidateError = exports.metaDataError = exports.metaDataWarn = exports.metaDataNoContent = exports.metaDataSucees = exports.NOTAUTH = exports.DELIVER_YMAN_EXISTS = exports.STORE_EXISTS = exports.BRAND_EXISTS = exports.USER_EXISTS = exports.MESSAGE_WARN = exports.MESSAGE_NO_CONTENT = exports.INTERNAL_SERVER_ERROR = exports.MESSAGE_SUCCESS = void 0;
+exports.dataToResponseBuilder = exports.metaDataValidateError = exports.metaDataError = exports.metaDataWarn = exports.metaDataNoContent = exports.metaDataSucees = exports.NOTAUTH = exports.DELIVER_YMAN_EXISTS = exports.STORE_EXISTS = exports.BRAND_EXISTS = exports.USER_EXISTS = exports.MESSAGE_WARN = exports.MESSAGE_NO_CONTENT = exports.INTERNAL_SERVER_ERROR = exports.MESSAGE_SUCCESS = void 0;
 const common_1 = require("@nestjs/common");
 const builder_pattern_1 = require("builder-pattern");
 const data_1 = require("../data");
@@ -75,4 +75,11 @@ const metaDataValidateError = (idTransaccion, menssages) => {
         .build());
 };
 exports.metaDataValidateError = metaDataValidateError;
+const dataToResponseBuilder = (data, idTransaccion) => {
+    return (0, builder_pattern_1.Builder)()
+        .data(data)
+        .meta((0, exports.metaDataSucees)(idTransaccion))
+        .build();
+};
+exports.dataToResponseBuilder = dataToResponseBuilder;
 //# sourceMappingURL=index.js.map

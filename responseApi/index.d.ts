@@ -1,5 +1,5 @@
 import { HttpStatus } from "@nestjs/common";
-import { MetaData, Message } from "../data";
+import { MetaData, Message, ObjectResponse } from "../data";
 import { DeliveryException } from "../exception";
 export declare const MESSAGE_SUCCESS = "satisfactorio";
 export declare const INTERNAL_SERVER_ERROR = "error interno en el servidor";
@@ -15,3 +15,4 @@ export declare const metaDataNoContent: (idTransaccion: string) => DeliveryExcep
 export declare const metaDataWarn: (idTransaccion: string, message?: string, statusCode?: HttpStatus, customCode?: string) => DeliveryException;
 export declare const metaDataError: (idTransaccion: string, messague: string, code?: string) => DeliveryException;
 export declare const metaDataValidateError: (idTransaccion: string, menssages: Message[]) => DeliveryException;
+export declare const dataToResponseBuilder: <T>(data: T, idTransaccion: string) => ObjectResponse<T>;
