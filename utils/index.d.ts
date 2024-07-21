@@ -24,3 +24,4 @@ export declare const arrayToString: (array: {
 }[]) => string;
 export declare const validZoneId: (zoneIds: string, zone_id: number, generateID: string) => void;
 export declare function generarCodigo(range: number): string;
+export declare const arraySumValues: (array: number[]) => number;

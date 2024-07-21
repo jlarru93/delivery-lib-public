@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.generarCodigo = exports.validZoneId = exports.arrayToString = exports.getInfoUpdateHeaderDatalog = exports.getInfoUpdateDataDatalog = exports.formatReferenceProduct = exports.getTimestamp = exports.defultListEmpty = void 0;
+exports.arraySumValues = exports.generarCodigo = exports.validZoneId = exports.arrayToString = exports.getInfoUpdateHeaderDatalog = exports.getInfoUpdateDataDatalog = exports.formatReferenceProduct = exports.getTimestamp = exports.defultListEmpty = void 0;
 const data_1 = require("../data");
 const responseApi_1 = require("../responseApi");
 const defultListEmpty = (list, defaultVal) => {
@@ -81,4 +81,8 @@ function generarCodigo(range) {
     return codigo;
 }
 exports.generarCodigo = generarCodigo;
+const arraySumValues = (array) => {
+    return array.reduce((acumulador, valorActual) => acumulador + valorActual, 0);
+};
+exports.arraySumValues = arraySumValues;
 //# sourceMappingURL=index.js.map
