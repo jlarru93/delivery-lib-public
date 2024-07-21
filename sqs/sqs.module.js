@@ -16,6 +16,7 @@ let SQSModule = class SQSModule {
 };
 exports.SQSModule = SQSModule;
 exports.SQSModule = SQSModule = __decorate([
+    (0, common_1.Global)(),
     (0, common_1.Module)({
         imports: [
             config_1.ConfigModule.forRoot({
