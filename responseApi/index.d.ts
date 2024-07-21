@@ -10,6 +10,7 @@ export declare const BRAND_EXISTS = "marca ya registrada";
 export declare const STORE_EXISTS = "tienda ya registrada";
 export declare const DELIVER_YMAN_EXISTS = "motorizado ya registrado";
 export declare const NOTAUTH = "servicio no autorizado";
+export declare const metaDataSuceesCreate: (idTransaccion: string, totalRecords?: number, totalNumberPages?: number) => MetaData;
 export declare const metaDataSucees: (idTransaccion: string, totalRecords?: number, totalNumberPages?: number) => MetaData;
 export declare const metaDataNoContent: (idTransaccion: string) => DeliveryException;
 export declare const metaDataWarn: (idTransaccion: string, message?: string, statusCode?: HttpStatus, customCode?: string) => DeliveryException;

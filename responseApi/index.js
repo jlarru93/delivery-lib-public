@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.dataToResponseBuilder = exports.metaDataValidateError = exports.metaDataError = exports.metaDataWarn = exports.metaDataNoContent = exports.metaDataSucees = exports.NOTAUTH = exports.DELIVER_YMAN_EXISTS = exports.STORE_EXISTS = exports.BRAND_EXISTS = exports.USER_EXISTS = exports.MESSAGE_WARN = exports.MESSAGE_NO_CONTENT = exports.INTERNAL_SERVER_ERROR = exports.MESSAGE_SUCCESS = void 0;
+exports.dataToResponseBuilder = exports.metaDataValidateError = exports.metaDataError = exports.metaDataWarn = exports.metaDataNoContent = exports.metaDataSucees = exports.metaDataSuceesCreate = exports.NOTAUTH = exports.DELIVER_YMAN_EXISTS = exports.STORE_EXISTS = exports.BRAND_EXISTS = exports.USER_EXISTS = exports.MESSAGE_WARN = exports.MESSAGE_NO_CONTENT = exports.INTERNAL_SERVER_ERROR = exports.MESSAGE_SUCCESS = void 0;
 const common_1 = require("@nestjs/common");
 const builder_pattern_1 = require("builder-pattern");
 const data_1 = require("../data");
@@ -14,6 +14,21 @@ exports.BRAND_EXISTS = "marca ya registrada";
 exports.STORE_EXISTS = "tienda ya registrada";
 exports.DELIVER_YMAN_EXISTS = "motorizado ya registrado";
 exports.NOTAUTH = "servicio no autorizado";
+const metaDataSuceesCreate = (idTransaccion, totalRecords, totalNumberPages) => {
+    return (0, builder_pattern_1.Builder)()
+        .idTransaction(idTransaccion)
+        .totalRecords(totalRecords)
+        .totalNumberPages(totalNumberPages)
+        .messages([
+        (0, builder_pattern_1.Builder)()
+            .code(common_1.HttpStatus.CREATED)
+            .type(data_1.TypeError.info)
+            .message(exports.MESSAGE_SUCCESS)
+            .build()
+    ])
+        .build();
+};
+exports.metaDataSuceesCreate = metaDataSuceesCreate;
 const metaDataSucees = (idTransaccion, totalRecords, totalNumberPages) => {
     return (0, builder_pattern_1.Builder)()
         .idTransaction(idTransaccion)
