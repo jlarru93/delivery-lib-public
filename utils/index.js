@@ -1,6 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.arrayToString = exports.getInfoUpdateHeaderDatalog = exports.getInfoUpdateDataDatalog = exports.formatReferenceProduct = exports.getTimestamp = exports.defultListEmpty = void 0;
+exports.validZoneId = exports.arrayToString = exports.getInfoUpdateHeaderDatalog = exports.getInfoUpdateDataDatalog = exports.formatReferenceProduct = exports.getTimestamp = exports.defultListEmpty = void 0;
+const data_1 = require("compile/delivery-lib/data");
+const responseApi_1 = require("../responseApi");
 const defultListEmpty = (list, defaultVal) => {
     if (list == null || list.length === 0) {
         return list = [defaultVal];
@@ -64,4 +66,11 @@ const arrayToString = (array) => {
     return orderedNames;
 };
 exports.arrayToString = arrayToString;
+const validZoneId = (zoneIds, zone_id, generateID) => {
+    let validZoneId = zoneIds.split(',').find(zId => zId == zone_id + "");
+    if (!validZoneId) {
+        throw (0, responseApi_1.metaDataWarn)(generateID, responseApi_1.NOTAUTH, data_1.HttpStatus.BAD_REQUEST);
+    }
+};
+exports.validZoneId = validZoneId;
 //# sourceMappingURL=index.js.map

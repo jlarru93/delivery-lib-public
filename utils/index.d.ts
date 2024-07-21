@@ -22,3 +22,4 @@ export declare const arrayToString: (array: {
     id: number;
     name: string;
 }[]) => string;
+export declare const validZoneId: (zoneIds: string, zone_id: number, generateID: string) => void;
