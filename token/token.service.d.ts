@@ -1,7 +1,7 @@
-import { CognitoIdentityProviderClient } from "@aws-sdk/client-cognito-identity-provider";
 export declare class TokenService {
-    cognito: CognitoIdentityProviderClient;
+    private cognito;
     constructor();
-    getUserAtributes(userName: string, userPool: string): Promise<any>;
-    formatAttributes(attributes: any): any;
+    getUserAtributes(token: string): Promise<any>;
+    private getUserAtributesFromCognito;
+    private formatAttributes;
 }

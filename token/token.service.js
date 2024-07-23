@@ -13,11 +13,19 @@ exports.TokenService = void 0;
 const client_cognito_identity_provider_1 = require("@aws-sdk/client-cognito-identity-provider");
 const common_1 = require("@nestjs/common");
 const rxjs_1 = require("rxjs");
+const jwt_decode_1 = require("jwt-decode");
 let TokenService = class TokenService {
     constructor() {
         this.cognito = new client_cognito_identity_provider_1.CognitoIdentityProviderClient();
     }
-    getUserAtributes(userName, userPool) {
+    getUserAtributes(token) {
+        var _a, _b;
+        const decode = (0, jwt_decode_1.default)(token);
+        const userPool = decode.iss.split("/").at(-1);
+        const userName = (_b = (_a = decode["cognito:username"]) !== null && _a !== void 0 ? _a : decode["phone_number"]) !== null && _b !== void 0 ? _b : decode["email"];
+        return this.getUserAtributesFromCognito(userName, userPool);
+    }
+    getUserAtributesFromCognito(userName, userPool) {
         const input = {
             UserPoolId: userPool,
             Username: userName,
