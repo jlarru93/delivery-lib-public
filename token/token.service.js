@@ -36,7 +36,9 @@ let TokenService = class TokenService {
     formatAttributes(attributes) {
         const formattedAttributes = {};
         attributes.forEach(attr => {
-            formattedAttributes[attr.Name] = attr.Value;
+            let attName = attr.Name;
+            attName = attName.includes("custom:") ? attName.substring(7) : attName;
+            formattedAttributes[attName] = attr.Value;
         });
         return formattedAttributes;
     }
