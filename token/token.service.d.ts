@@ -2,6 +2,6 @@ export declare class TokenService {
     private cognito;
     constructor();
     getUserAtributes(token: string): Promise<any>;
-    private getUserAtributesFromCognito;
+    getUserAtributesFromCognito(userName: string, userPool: string): Promise<any>;
     private formatAttributes;
 }

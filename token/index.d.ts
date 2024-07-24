@@ -6,4 +6,7 @@ export declare class UserToken {
     type: string;
     name: string;
     zoneIds: string;
+    userPool?: string;
+    userName?: string;
+    clientId?: string;
 }

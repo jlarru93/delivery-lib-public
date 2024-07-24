@@ -19,13 +19,16 @@ __exportStar(require("./token.module"), exports);
 __exportStar(require("./token.service"), exports);
 const jwt_decode_1 = require("jwt-decode");
 const getUserFromToken = (token) => {
-    var _a, _b, _c, _d;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j;
     const decode = (0, jwt_decode_1.default)(token);
     const userToken = {
         id: (_a = decode === null || decode === void 0 ? void 0 : decode.id) !== null && _a !== void 0 ? _a : -1,
         name: (_b = decode === null || decode === void 0 ? void 0 : decode.name) !== null && _b !== void 0 ? _b : "-",
         type: (_c = decode === null || decode === void 0 ? void 0 : decode.userType) !== null && _c !== void 0 ? _c : "-",
-        zoneIds: (_d = decode === null || decode === void 0 ? void 0 : decode.zoneIds) !== null && _d !== void 0 ? _d : ""
+        zoneIds: (_d = decode === null || decode === void 0 ? void 0 : decode.zoneIds) !== null && _d !== void 0 ? _d : "",
+        userPool: (_e = decode === null || decode === void 0 ? void 0 : decode.iss.split("/").at(-1)) !== null && _e !== void 0 ? _e : "",
+        clientId: (_f = decode === null || decode === void 0 ? void 0 : decode.aud) !== null && _f !== void 0 ? _f : "",
+        userName: (_j = (_h = (_g = decode["cognito:username"]) !== null && _g !== void 0 ? _g : decode["phone_number"]) !== null && _h !== void 0 ? _h : decode["email"]) !== null && _j !== void 0 ? _j : ""
     };
     return userToken;
 };
