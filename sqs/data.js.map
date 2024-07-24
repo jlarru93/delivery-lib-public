@@ -1,1 +1,1 @@
-{"version":3,"file":"data.js","sourceRoot":"","sources":["../../../../libs/delivery-lib/src/sqs/data.ts"],"names":[],"mappings":";;;AAAA,MAAa,YAAY;IAOrB,QAAQ;QACJ,OAAO,IAAI,CAAC,SAAS,CAAC,IAAI,CAAC,CAAA;IAC/B,CAAC;CACJ;AAVD,oCAUC"}
+{"version":3,"file":"data.js","sourceRoot":"","sources":["../../../../libs/delivery-lib/src/sqs/data.ts"],"names":[],"mappings":";;;AAAA,MAAa,YAAY;IAUrB,QAAQ;QACJ,OAAO,IAAI,CAAC,SAAS,CAAC,IAAI,CAAC,CAAA;IAC/B,CAAC;CACJ;AAbD,oCAaC"}
