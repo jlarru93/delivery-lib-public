@@ -1,7 +1,7 @@
 export declare class AsyncDataSQS<T> {
     meta: {
         originApplication: string;
-        accion?: string;
+        action?: string;
     };
     data: {
         headers: any;
