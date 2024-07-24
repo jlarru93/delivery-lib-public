@@ -17,7 +17,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.UserToken = exports.getUserFromToken = void 0;
 __exportStar(require("./token.module"), exports);
 __exportStar(require("./token.service"), exports);
-__exportStar(require("./data"), exports);
 const jwt_decode_1 = require("jwt-decode");
 const getUserFromToken = (token) => {
     var _a, _b, _c, _d;
