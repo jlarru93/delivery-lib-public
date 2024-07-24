@@ -23,8 +23,15 @@ class EntityRepository {
     async updateMany(entityFilterQuery, updateEntityData) {
         return this.entityModel.updateMany(entityFilterQuery, updateEntityData).exec();
     }
+    async updateOne(entityFilterQuery, updateEntityData) {
+        return this.entityModel.updateOne(entityFilterQuery, updateEntityData).exec();
+    }
     async deleteMany(entityFilterQuery) {
         const deleteResult = await this.entityModel.deleteMany(entityFilterQuery).exec();
+        return deleteResult.deletedCount >= 1;
+    }
+    async deleteOne(entityFilterQuery) {
+        const deleteResult = await this.entityModel.deleteOne(entityFilterQuery).exec();
         return deleteResult.deletedCount >= 1;
     }
 }
