@@ -20,12 +20,18 @@ let TokenService = class TokenService {
     }
     getUserAtributes(token) {
         var _a, _b;
+        if (!token) {
+            return null;
+        }
         const decode = (0, jwt_decode_1.default)(token);
         const userPool = decode.iss.split("/").at(-1);
         const userName = (_b = (_a = decode["cognito:username"]) !== null && _a !== void 0 ? _a : decode["phone_number"]) !== null && _b !== void 0 ? _b : decode["email"];
         return this.getUserAtributesFromCognito(userName, userPool);
     }
     getUserAtributesFromCognito(userName, userPool) {
+        if (!userName || !userPool) {
+            return null;
+        }
         const input = {
             UserPoolId: userPool,
             Username: userName,

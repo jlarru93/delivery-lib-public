@@ -20,6 +20,9 @@ __exportStar(require("./token.service"), exports);
 const jwt_decode_1 = require("jwt-decode");
 const getUserFromToken = (token) => {
     var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+    if (!token) {
+        return null;
+    }
     const decode = (0, jwt_decode_1.default)(token);
     const userToken = {
         id: (_a = decode === null || decode === void 0 ? void 0 : decode.id) !== null && _a !== void 0 ? _a : -1,
