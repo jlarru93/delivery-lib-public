@@ -43,6 +43,12 @@ const buildSelectQuery = (tableName, filterRequest) => {
                         query += ` AND ${filter.field} IN (${inValues})`;
                     }
                     break;
+                case 'nin':
+                    if (Array.isArray(filter.value)) {
+                        const inValues = filter.value.map(val => `'${val}'`).join(', ');
+                        query += ` AND ${filter.field} NOT IN (${inValues})`;
+                    }
+                    break;
                 case 'eq':
                 default:
                     query += ` AND ${filter.field} = '${filter.value}'`;

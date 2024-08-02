@@ -11,7 +11,7 @@ export interface OkPacket {
 export interface FilterFieldDao {
     field: string;
     value: string | number | boolean | Date | Array<string | number | boolean | Date>;
-    condition?: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'between' | 'in';
+    condition?: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'between' | 'in' | 'nin';
 }
 export interface SortFieldDao {
     field: string;
