@@ -80,7 +80,7 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
 exports.buildSelectQuery = buildSelectQuery;
 const buildCountQuery = (tableName, filterRequest, isTableName = true) => {
     const { filters, groupBy } = filterRequest;
-    let query = `SELECT COUNT(*) as total FROM (SELECT COUNT(1) FROM `;
+    let query = `SELECT COUNT(*) as total FROM (SELECT 1 FROM `;
     if (isTableName) {
         query += ` ${tableName} WHERE 1=1`;
     }
