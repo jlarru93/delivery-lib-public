@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildSelectQuery = void 0;
-const buildSelectQuery = (tableName, filterRequest) => {
+const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
     const { filters, sorts, groupBy, page, size, limit, fields } = filterRequest;
     let query = 'SELECT ';
     if (fields && fields.length > 0) {
@@ -10,7 +10,12 @@ const buildSelectQuery = (tableName, filterRequest) => {
     else {
         query += '*';
     }
-    query += ` FROM ${tableName} WHERE 1=1`;
+    if (isTableName) {
+        query += ` FROM ${tableName} WHERE 1=1`;
+    }
+    else {
+        query += ` FROM (${tableName}) AS baseTable WHERE 1=1`;
+    }
     if (filters) {
         filters.forEach(filter => {
             switch (filter.condition) {
