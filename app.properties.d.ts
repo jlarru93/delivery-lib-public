@@ -19,8 +19,10 @@ declare const _default: () => {
         region: string;
         accountId: string;
         cognito: {
-            UserPoolId: string;
+            UserPoolIdAdminStore: string;
+            UserPoolIdAgentStore: string;
             UserPoolIdDiler: string;
+            UserPoolIdDeliveryMan: string;
             UserPoolDeliveryMan: string;
         };
         sqs: {

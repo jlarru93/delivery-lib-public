@@ -21,8 +21,10 @@ exports.default = () => ({
         region: process.env.AWS_REGION,
         accountId: process.env.AWS_ACCOUNT_ID,
         cognito: {
-            UserPoolId: process.env.USERPOOLID_ADMIN_STORE,
+            UserPoolIdAdminStore: process.env.USERPOOLID_ADMIN_STORE,
+            UserPoolIdAgentStore: process.env.USERPOOLID_AGENT,
             UserPoolIdDiler: process.env.USERPOOLID_DILER,
+            UserPoolIdDeliveryMan: process.env.USERPOOLID_DILER,
             UserPoolDeliveryMan: process.env.USERPOOLID_DELIVERYMAN
         },
         sqs: {
