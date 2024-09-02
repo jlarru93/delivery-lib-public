@@ -54,6 +54,12 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                         query += ` AND ${filter.field} NOT IN (${inValues})`;
                     }
                     break;
+                case 'findInSet':
+                    if (Array.isArray(filter.value)) {
+                        const findInSetConditions = filter.value.map(val => `FIND_IN_SET(${val}, ${filter.field})`).join(' OR ');
+                        query += ` AND (${findInSetConditions})`;
+                    }
+                    break;
                 case 'eq':
                 default:
                     query += ` AND ${filter.field} = '${filter.value}'`;
