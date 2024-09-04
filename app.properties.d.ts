@@ -57,5 +57,9 @@ declare const _default: () => {
     blank_brand: {
         domain: string;
     };
+    images: {
+        logo: string;
+        banner: string;
+    };
 };
 export default _default;

@@ -58,6 +58,10 @@ exports.default = () => ({
     },
     blank_brand: {
         domain: process.env.DOMAIN_BLANK_BRAND
-    }
+    },
+    images: {
+        logo: process.env.STORE_LOGO_DEFAULT,
+        banner: process.env.STORE_BANNER_FEAULT
+    },
 });
 //# sourceMappingURL=app.properties.js.map
