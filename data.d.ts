@@ -73,16 +73,16 @@ export interface ObjectResponse<T> {
     meta: MetaData;
     data: T;
 }
-export interface FilterFieldRequest {
+export declare class FilterFieldRequest {
     field: string;
     value: string | number | boolean | Date | Array<string | number | boolean | Date>;
     condition?: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'between' | 'in' | 'nin' | 'findInSet';
 }
-export interface SortFieldRequest {
+export declare class SortFieldRequest {
     field: string;
     order: 'asc' | 'desc';
 }
-export interface FilterRequest {
+export declare class FilterRequest {
     filters?: FilterFieldRequest[];
     sorts?: SortFieldRequest[];
     groupBy?: string[];
