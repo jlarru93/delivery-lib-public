@@ -1,8 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.arraySumValues = exports.generarCodigo = exports.validZoneId = exports.arrayToString = exports.getInfoUpdateHeaderDatalog = exports.getInfoUpdateDataDatalog = exports.formatReferenceProduct = exports.getTimestamp = exports.defultListEmpty = void 0;
+exports.timeStampToZoneHour = exports.arraySumValues = exports.generarCodigo = exports.validZoneId = exports.arrayToString = exports.getInfoUpdateHeaderDatalog = exports.getInfoUpdateDataDatalog = exports.formatReferenceProduct = exports.getTimestamp = exports.defultListEmpty = void 0;
 const data_1 = require("../data");
 const responseApi_1 = require("../responseApi");
+const luxon_1 = require("luxon");
 const defultListEmpty = (list, defaultVal) => {
     if (list == null || list.length === 0) {
         return list = [defaultVal];
@@ -85,4 +86,10 @@ const arraySumValues = (array) => {
     return array.reduce((acumulador, valorActual) => acumulador + valorActual, 0);
 };
 exports.arraySumValues = arraySumValues;
+const timeStampToZoneHour = (createdAt, zone, dateFormatInput) => {
+    const timestamp = Number(createdAt);
+    const dateFormat = luxon_1.DateTime.fromMillis((timestamp * 1000), { zone: zone !== null && zone !== void 0 ? zone : 'UTC-5' });
+    return dateFormat.toFormat(dateFormatInput !== null && dateFormatInput !== void 0 ? dateFormatInput : 'dd-MM-yyyy HH:mm:ss');
+};
+exports.timeStampToZoneHour = timeStampToZoneHour;
 //# sourceMappingURL=index.js.map

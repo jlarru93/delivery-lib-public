@@ -25,3 +25,4 @@ export declare const arrayToString: (array: {
 export declare const validZoneId: (zoneIds: string, zone_id: number, generateID: string) => void;
 export declare function generarCodigo(range: number): string;
 export declare const arraySumValues: (array: number[]) => number;
+export declare const timeStampToZoneHour: (createdAt: string, zone?: string, dateFormatInput?: string) => any;
