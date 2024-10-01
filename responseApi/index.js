@@ -58,28 +58,54 @@ const metaDataNoContent = (idTransaccion) => {
 };
 exports.metaDataNoContent = metaDataNoContent;
 const metaDataWarn = (idTransaccion, message, statusCode, customCode) => {
+    let messages = [];
+    if (Array.isArray(message)) {
+        message.forEach((msg) => {
+            messages.push((0, builder_pattern_1.Builder)()
+                .code(customCode ? customCode : (statusCode ? statusCode : common_1.HttpStatus.BAD_REQUEST))
+                .type(data_1.TypeError.warn)
+                .message(msg ? msg : exports.MESSAGE_WARN)
+                .build());
+        });
+    }
+    else {
+        messages = [
+            (0, builder_pattern_1.Builder)()
+                .code(customCode ? customCode : (statusCode ? statusCode : common_1.HttpStatus.BAD_REQUEST))
+                .type(data_1.TypeError.warn)
+                .message(message ? message : exports.MESSAGE_WARN)
+                .build()
+        ];
+    }
     return new exception_1.DeliveryException(statusCode ? statusCode : common_1.HttpStatus.BAD_REQUEST, (0, builder_pattern_1.Builder)()
         .idTransaction(idTransaccion)
-        .messages([
-        (0, builder_pattern_1.Builder)()
-            .code(customCode ? customCode : (statusCode ? statusCode : common_1.HttpStatus.BAD_REQUEST))
-            .type(data_1.TypeError.warn)
-            .message(message ? message : exports.MESSAGE_WARN)
-            .build()
-    ])
+        .messages(messages)
         .build());
 };
 exports.metaDataWarn = metaDataWarn;
-const metaDataError = (idTransaccion, messague, code = null) => {
+const metaDataError = (idTransaccion, message, code = null) => {
+    let messages = [];
+    if (Array.isArray(message)) {
+        message.forEach((msg) => {
+            messages.push((0, builder_pattern_1.Builder)()
+                .code(code ? code : common_1.HttpStatus.INTERNAL_SERVER_ERROR)
+                .type(data_1.TypeError.error)
+                .message(msg ? msg : exports.INTERNAL_SERVER_ERROR)
+                .build());
+        });
+    }
+    else {
+        messages = [
+            (0, builder_pattern_1.Builder)()
+                .code(code ? code : common_1.HttpStatus.INTERNAL_SERVER_ERROR)
+                .type(data_1.TypeError.error)
+                .message(message ? message : exports.INTERNAL_SERVER_ERROR)
+                .build()
+        ];
+    }
     return new exception_1.DeliveryException(common_1.HttpStatus.INTERNAL_SERVER_ERROR, (0, builder_pattern_1.Builder)()
         .idTransaction(idTransaccion)
-        .messages([
-        (0, builder_pattern_1.Builder)()
-            .code(code ? code : common_1.HttpStatus.INTERNAL_SERVER_ERROR)
-            .type(data_1.TypeError.error)
-            .message(messague ? messague : exports.INTERNAL_SERVER_ERROR)
-            .build()
-    ])
+        .messages(messages)
         .build());
 };
 exports.metaDataError = metaDataError;
