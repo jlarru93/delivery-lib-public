@@ -10,4 +10,5 @@ export declare class UserToken {
     userPool?: string;
     userName?: string;
     clientId?: string;
+    email?: string;
 }
