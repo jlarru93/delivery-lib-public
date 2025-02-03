@@ -31,7 +31,9 @@ const getUserFromToken = (token) => {
         zoneIds: (_d = decode === null || decode === void 0 ? void 0 : decode.zoneIds) !== null && _d !== void 0 ? _d : "",
         userPool: (_e = decode === null || decode === void 0 ? void 0 : decode.iss.split("/").at(-1)) !== null && _e !== void 0 ? _e : "",
         clientId: (_f = decode === null || decode === void 0 ? void 0 : decode.aud) !== null && _f !== void 0 ? _f : "",
-        userName: (_j = (_h = (_g = decode["cognito:username"]) !== null && _g !== void 0 ? _g : decode["phone_number"]) !== null && _h !== void 0 ? _h : decode["email"]) !== null && _j !== void 0 ? _j : ""
+        userName: (_j = (_h = (_g = decode["cognito:username"]) !== null && _g !== void 0 ? _g : decode["phone_number"]) !== null && _h !== void 0 ? _h : decode["email"]) !== null && _j !== void 0 ? _j : "",
+        email: decode["email"],
+        phone_number: decode["phone_number"]
     };
     return userToken;
 };
