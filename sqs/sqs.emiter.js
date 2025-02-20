@@ -79,6 +79,9 @@ let SQSEmiter = class SQSEmiter {
         else {
             sqs = new client_sqs_1.SQS();
         }
+        console.log("name::SQS:::", name);
+        console.log("body::SQS:::", body);
+        console.log("delaySeconds::SQS:::", delaySeconds);
         await sqs
             .sendMessage({
             QueueUrl: url,
