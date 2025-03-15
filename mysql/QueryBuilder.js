@@ -53,6 +53,9 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                         const inValues = filter.value.map(val => `'${val}'`).join(', ');
                         query += ` AND ${filter.field} IN (${inValues}) OR ${filter.field} IS NULL`;
                     }
+                    else {
+                        query += ` AND ${filter.field} IN (${filter.value}) OR ${filter.value} IS NULL`;
+                    }
                     break;
                 case 'nin':
                     if (Array.isArray(filter.value)) {
