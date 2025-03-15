@@ -48,6 +48,12 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                         query += ` AND ${filter.field} IN (${inValues})`;
                     }
                     break;
+                case 'in_or_null':
+                    if (Array.isArray(filter.value)) {
+                        const inValues = filter.value.map(val => `'${val}'`).join(', ');
+                        query += ` AND ${filter.field} IN (${inValues}) OR ${filter.field} IS NULL`;
+                    }
+                    break;
                 case 'nin':
                     if (Array.isArray(filter.value)) {
                         const inValues = filter.value.map(val => `'${val}'`).join(', ');
@@ -70,7 +76,7 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
     if (groupBy && groupBy.length > 0) {
         query += ` GROUP BY ${groupBy.join(', ')}`;
     }
-    if (sorts) {
+    if (sorts && (sorts === null || sorts === void 0 ? void 0 : sorts.length) > 0) {
         const sortQuery = sorts.map(sort => `${sort.field} ${sort.order.toUpperCase()}`).join(', ');
         query += ` ORDER BY ${sortQuery}`;
     }
@@ -123,6 +129,12 @@ const buildCountQuery = (tableName, filterRequest, isTableName = true) => {
                     if (Array.isArray(filter.value)) {
                         const inValues = filter.value.map(val => `'${val}'`).join(', ');
                         query += ` AND ${filter.field} IN (${inValues})`;
+                    }
+                    break;
+                case 'in_or_null':
+                    if (Array.isArray(filter.value)) {
+                        const inValues = filter.value.map(val => `'${val}'`).join(', ');
+                        query += ` AND ${filter.field} IN (${inValues}) OR ${filter.field} IS NULL`;
                     }
                     break;
                 case 'nin':
