@@ -18,6 +18,7 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
     }
     if (filters) {
         filters.forEach(filter => {
+            var _a;
             switch (filter.condition) {
                 case 'neq':
                     query += ` AND ${filter.field} != '${filter.value}'`;
@@ -50,6 +51,9 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                     break;
                 case 'in_or_null':
                     if (Array.isArray(filter.value)) {
+                        if (((_a = filter === null || filter === void 0 ? void 0 : filter.value) === null || _a === void 0 ? void 0 : _a.length) == 0) {
+                            break;
+                        }
                         const inValues = filter.value.map(val => `'${val}'`).join(', ');
                         query += ` AND (${filter.field} IN (${inValues}) OR ${filter.field} IS NULL)`;
                     }
