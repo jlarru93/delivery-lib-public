@@ -18,7 +18,7 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
     }
     if (filters) {
         filters.forEach(filter => {
-            var _a;
+            var _a, _b;
             switch (filter.condition) {
                 case 'neq':
                     query += ` AND ${filter.field} != '${filter.value}'`;
@@ -39,7 +39,7 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                     query += ` AND ${filter.field} LIKE '%${filter.value}%'`;
                     break;
                 case 'between':
-                    if (Array.isArray(filter.value)) {
+                    if (Array.isArray(filter.value) && ((_a = filter === null || filter === void 0 ? void 0 : filter.value) === null || _a === void 0 ? void 0 : _a.length) == 2) {
                         query += ` AND (${filter.field} BETWEEN ${filter.value[0]} AND ${filter.value[1]})`;
                     }
                     break;
@@ -51,7 +51,7 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                     break;
                 case 'in_or_null':
                     if (Array.isArray(filter.value)) {
-                        if (((_a = filter === null || filter === void 0 ? void 0 : filter.value) === null || _a === void 0 ? void 0 : _a.length) == 0) {
+                        if (((_b = filter === null || filter === void 0 ? void 0 : filter.value) === null || _b === void 0 ? void 0 : _b.length) == 0) {
                             break;
                         }
                         const inValues = filter.value.map(val => `'${val}'`).join(', ');
@@ -108,6 +108,7 @@ const buildCountQuery = (tableName, filterRequest, isTableName = true) => {
     }
     if (filters) {
         filters.forEach(filter => {
+            var _a, _b;
             switch (filter.condition) {
                 case 'neq':
                     query += ` AND ${filter.field} != '${filter.value}'`;
@@ -128,7 +129,7 @@ const buildCountQuery = (tableName, filterRequest, isTableName = true) => {
                     query += ` AND ${filter.field} LIKE '%${filter.value}%'`;
                     break;
                 case 'between':
-                    if (Array.isArray(filter.value)) {
+                    if (Array.isArray(filter.value) && ((_a = filter === null || filter === void 0 ? void 0 : filter.value) === null || _a === void 0 ? void 0 : _a.length) == 2) {
                         query += ` AND ${filter.field} BETWEEN ${filter.value[0]} AND ${filter.value[1]}`;
                     }
                     break;
@@ -140,8 +141,14 @@ const buildCountQuery = (tableName, filterRequest, isTableName = true) => {
                     break;
                 case 'in_or_null':
                     if (Array.isArray(filter.value)) {
+                        if (((_b = filter === null || filter === void 0 ? void 0 : filter.value) === null || _b === void 0 ? void 0 : _b.length) == 0) {
+                            break;
+                        }
                         const inValues = filter.value.map(val => `'${val}'`).join(', ');
-                        query += ` AND ${filter.field} IN (${inValues}) OR ${filter.field} IS NULL`;
+                        query += ` AND (${filter.field} IN (${inValues}) OR ${filter.field} IS NULL)`;
+                    }
+                    else {
+                        query += ` AND (${filter.field} IN (${filter.value}) OR ${filter.value} IS NULL)`;
                     }
                     break;
                 case 'nin':
