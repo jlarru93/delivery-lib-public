@@ -39,7 +39,7 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                     break;
                 case 'between':
                     if (Array.isArray(filter.value)) {
-                        query += ` AND ${filter.field} BETWEEN ${filter.value[0]} AND ${filter.value[1]}`;
+                        query += ` AND (${filter.field} BETWEEN ${filter.value[0]} AND ${filter.value[1]})`;
                     }
                     break;
                 case 'in':
@@ -51,10 +51,10 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                 case 'in_or_null':
                     if (Array.isArray(filter.value)) {
                         const inValues = filter.value.map(val => `'${val}'`).join(', ');
-                        query += ` AND ${filter.field} IN (${inValues}) OR ${filter.field} IS NULL`;
+                        query += ` AND (${filter.field} IN (${inValues}) OR ${filter.field} IS NULL)`;
                     }
                     else {
-                        query += ` AND ${filter.field} IN (${filter.value}) OR ${filter.value} IS NULL`;
+                        query += ` AND (${filter.field} IN (${filter.value}) OR ${filter.value} IS NULL)`;
                     }
                     break;
                 case 'nin':
