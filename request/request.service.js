@@ -34,6 +34,12 @@ let RequestService = class RequestService {
     getUserToken() {
         return this.userToken;
     }
+    setIp(ip) {
+        this.ip = ip;
+    }
+    getIp() {
+        return this.ip;
+    }
 };
 exports.RequestService = RequestService;
 exports.RequestService = RequestService = __decorate([
