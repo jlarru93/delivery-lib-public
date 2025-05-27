@@ -41,6 +41,11 @@ const buildSelectQueryMongo = (filterRequest) => {
                     query[filter.field] = { $nin: filter.value };
                 }
                 break;
+            case 'elemMatch':
+                if (typeof filter.value === 'object' && !Array.isArray(filter.value)) {
+                    query[filter.field] = { $elemMatch: filter.value };
+                }
+                break;
             case 'eq':
             default:
                 query[filter.field] = filter.value;

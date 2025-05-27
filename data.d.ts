@@ -76,7 +76,7 @@ export interface ObjectResponse<T> {
 export declare class FilterFieldRequest {
     field: string;
     value: string | number | boolean | Date | Array<string | number | boolean | Date>;
-    condition?: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'between' | 'in' | 'nin' | 'findInSet';
+    condition?: 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'between' | 'in' | 'nin' | 'findInSet' | 'elemMatch';
 }
 export declare class SortFieldRequest {
     field: string;

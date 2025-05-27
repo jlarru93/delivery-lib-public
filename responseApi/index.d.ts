@@ -15,5 +15,5 @@ export declare const metaDataSucees: (idTransaccion: string, totalRecords?: numb
 export declare const metaDataNoContent: (idTransaccion: string) => DeliveryException;
 export declare const metaDataWarn: (idTransaccion: string, message?: string | string[], statusCode?: HttpStatus, customCode?: string) => DeliveryException;
 export declare const metaDataError: (idTransaccion: string, message: string | string[], code?: string) => DeliveryException;
-export declare const metaDataValidateError: (idTransaccion: string, menssages: Message[]) => DeliveryException;
+export declare const metaDataValidateError: (idTransaccion: string, messages: Message[]) => DeliveryException;
 export declare const dataToResponseBuilder: <T>(data: T, idTransaccion: string) => ObjectResponse<T>;

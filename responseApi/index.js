@@ -109,10 +109,10 @@ const metaDataError = (idTransaccion, message, code = null) => {
         .build());
 };
 exports.metaDataError = metaDataError;
-const metaDataValidateError = (idTransaccion, menssages) => {
+const metaDataValidateError = (idTransaccion, messages) => {
     return new exception_1.DeliveryException(common_1.HttpStatus.BAD_REQUEST, (0, builder_pattern_1.Builder)()
         .idTransaction(idTransaccion)
-        .messages(menssages)
+        .messages(messages)
         .build());
 };
 exports.metaDataValidateError = metaDataValidateError;

@@ -31,7 +31,7 @@ __decorate([
     __metadata("design:type", Object)
 ], FilterFieldRequest.prototype, "value", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ example: "eq", description: 'condición del filtro, por defecto es eq = igual', enum: ['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'between', 'in', 'nin', 'findInSet'] }),
+    (0, swagger_1.ApiProperty)({ example: "eq", description: 'condición del filtro, por defecto es eq = igual', enum: ['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'between', 'in', 'nin', 'findInSet', 'elemMatch'] }),
     __metadata("design:type", String)
 ], FilterFieldRequest.prototype, "condition", void 0);
 class SortFieldRequest {
