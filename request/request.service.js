@@ -26,7 +26,7 @@ let RequestService = class RequestService {
         this.headers = headers;
     }
     setUserToken(headers) {
-        this.userToken = (0, token_1.getUserFromToken)(headers.authorization);
+        this.userToken = (0, token_1.getUserFromToken)(headers === null || headers === void 0 ? void 0 : headers.authorization);
     }
     getHeader() {
         return this.headers;
