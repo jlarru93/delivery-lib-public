@@ -40,7 +40,15 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                     break;
                 case 'between':
                     if (Array.isArray(filter.value) && ((_a = filter === null || filter === void 0 ? void 0 : filter.value) === null || _a === void 0 ? void 0 : _a.length) == 2) {
-                        query += ` AND (${filter.field} BETWEEN ${filter.value[0].toString()} AND ${filter.value[1].toString()})`;
+                        let valor1 = filter.value[0].toString();
+                        let valor2 = filter.value[1].toString();
+                        if (!esNumeroValido(valor1)) {
+                            valor1 = `'${valor1}'`;
+                        }
+                        if (!esNumeroValido(valor2)) {
+                            valor2 = `'${valor2}'`;
+                        }
+                        query += ` AND (${filter.field} BETWEEN ${valor1} AND ${valor2})`;
                     }
                     break;
                 case 'in':
@@ -130,7 +138,15 @@ const buildCountQuery = (tableName, filterRequest, isTableName = true) => {
                     break;
                 case 'between':
                     if (Array.isArray(filter.value) && ((_a = filter === null || filter === void 0 ? void 0 : filter.value) === null || _a === void 0 ? void 0 : _a.length) == 2) {
-                        query += ` AND (${filter.field} BETWEEN ${filter.value[0].toString()} AND ${filter.value[1].toString()})`;
+                        let valor1 = filter.value[0];
+                        let valor2 = filter.value[1];
+                        if (!esNumeroValido(valor1)) {
+                            valor1 = `'${valor1}'`;
+                        }
+                        if (!esNumeroValido(valor2)) {
+                            valor2 = `'${valor2}'`;
+                        }
+                        query += ` AND (${filter.field} BETWEEN ${valor1} AND ${valor2})`;
                     }
                     break;
                 case 'in':
@@ -177,4 +193,7 @@ const buildCountQuery = (tableName, filterRequest, isTableName = true) => {
     return query;
 };
 exports.buildCountQuery = buildCountQuery;
+function esNumeroValido(valor) {
+    return typeof valor === 'number' && !isNaN(valor) && Number.isFinite(valor);
+}
 //# sourceMappingURL=QueryBuilder.js.map
