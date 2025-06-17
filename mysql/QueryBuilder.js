@@ -40,7 +40,7 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                     break;
                 case 'between':
                     if (Array.isArray(filter.value) && ((_a = filter === null || filter === void 0 ? void 0 : filter.value) === null || _a === void 0 ? void 0 : _a.length) == 2) {
-                        query += ` AND (${filter.field} BETWEEN ${filter.value[0]} AND ${filter.value[1]})`;
+                        query += ` AND (${filter.field} BETWEEN ${filter.value[0].toString()} AND ${filter.value[1].toString()})`;
                     }
                     break;
                 case 'in':
@@ -130,7 +130,7 @@ const buildCountQuery = (tableName, filterRequest, isTableName = true) => {
                     break;
                 case 'between':
                     if (Array.isArray(filter.value) && ((_a = filter === null || filter === void 0 ? void 0 : filter.value) === null || _a === void 0 ? void 0 : _a.length) == 2) {
-                        query += ` AND ${filter.field} BETWEEN ${filter.value[0]} AND ${filter.value[1]}`;
+                        query += ` AND (${filter.field} BETWEEN ${filter.value[0].toString()} AND ${filter.value[1].toString()})`;
                     }
                     break;
                 case 'in':
