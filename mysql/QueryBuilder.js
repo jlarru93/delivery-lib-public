@@ -75,6 +75,14 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                         query += ` AND ${filter.field} NOT IN (${inValues})`;
                     }
                     break;
+                case 'exists':
+                    if (filter.value == true) {
+                        query += ` AND ${filter.field} IS NOT NULL)`;
+                    }
+                    else {
+                        query += ` AND ${filter.field} IS NULL)`;
+                    }
+                    break;
                 case 'findInSet':
                     if (Array.isArray(filter.value)) {
                         const findInSetConditions = filter.value.map(val => `FIND_IN_SET(${val}, ${filter.field})`).join(' OR ');
@@ -171,6 +179,14 @@ const buildCountQuery = (tableName, filterRequest, isTableName = true) => {
                     if (Array.isArray(filter.value)) {
                         const inValues = filter.value.map(val => `'${val}'`).join(', ');
                         query += ` AND ${filter.field} NOT IN (${inValues})`;
+                    }
+                    break;
+                case 'exists':
+                    if (filter.value == true) {
+                        query += ` AND ${filter.field} IS NOT NULL)`;
+                    }
+                    else {
+                        query += ` AND ${filter.field} IS NULL)`;
                     }
                     break;
                 case 'findInSet':
