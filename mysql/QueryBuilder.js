@@ -77,10 +77,10 @@ const buildSelectQuery = (tableName, filterRequest, isTableName = true) => {
                     break;
                 case 'exists':
                     if (filter.value == true) {
-                        query += ` AND ${filter.field} IS NOT NULL)`;
+                        query += ` AND \`${filter.field}\` IS NOT NULL`;
                     }
                     else {
-                        query += ` AND ${filter.field} IS NULL)`;
+                        query += ` AND \`${filter.field}\` IS NULL`;
                     }
                     break;
                 case 'findInSet':
