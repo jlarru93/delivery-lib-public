@@ -27,8 +27,10 @@ let SettingDynamoRepository = class SettingDynamoRepository {
         };
         const command = new client_dynamodb_1.GetItemCommand(params);
         const consult = await this.dynamo.send(command);
-        console.log("consult", JSON.stringify(consult));
-        return (0, util_dynamodb_1.unmarshall)(consult.Item);
+        console.log("SettingDynamoRepository.getParameter.consult:::", JSON.stringify(consult));
+        const resp = (0, util_dynamodb_1.unmarshall)(consult.Item);
+        console.log("SettingDynamoRepository.getParameter.resp:::", resp);
+        return resp;
     }
 };
 exports.SettingDynamoRepository = SettingDynamoRepository;
