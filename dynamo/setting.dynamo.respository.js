@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.SettingDynamoRepository = void 0;
 const common_1 = require("@nestjs/common");
 const client_dynamodb_1 = require("@aws-sdk/client-dynamodb");
+const util_dynamodb_1 = require("@aws-sdk/util-dynamodb");
 let SettingDynamoRepository = class SettingDynamoRepository {
     constructor() {
         this.dynamo = new client_dynamodb_1.DynamoDBClient();
@@ -27,7 +28,7 @@ let SettingDynamoRepository = class SettingDynamoRepository {
         const command = new client_dynamodb_1.GetItemCommand(params);
         const consult = await this.dynamo.send(command);
         console.log("consult", JSON.stringify(consult));
-        return consult.Item;
+        return (0, util_dynamodb_1.unmarshall)(consult.Item);
     }
 };
 exports.SettingDynamoRepository = SettingDynamoRepository;
