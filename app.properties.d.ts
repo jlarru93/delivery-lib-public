@@ -4,6 +4,7 @@ declare const _default: () => {
         user: string;
         password: string;
         database: string;
+        charset: string;
         waitForConnections: boolean;
     };
     mysqlReaderParamters: {
@@ -11,6 +12,7 @@ declare const _default: () => {
         user: string;
         password: string;
         database: string;
+        charset: string;
         waitForConnections: boolean;
     };
     awsConfig: {

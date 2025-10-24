@@ -6,6 +6,7 @@ exports.default = () => ({
         user: process.env.USER_DB,
         password: process.env.PASSWORD_DB,
         database: process.env.DATABASE,
+        charset: process.env.DATABASE_READER_CHARSET,
         waitForConnections: true
     },
     mysqlReaderParamters: {
@@ -13,6 +14,7 @@ exports.default = () => ({
         user: process.env.USER_DB_READER,
         password: process.env.PASSWORD_DB_READER,
         database: process.env.DATABASE_READER,
+        charset: process.env.DATABASE_READER_CHARSET,
         waitForConnections: true
     },
     awsConfig: {
