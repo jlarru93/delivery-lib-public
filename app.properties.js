@@ -6,7 +6,7 @@ exports.default = () => ({
         user: process.env.USER_DB,
         password: process.env.PASSWORD_DB,
         database: process.env.DATABASE,
-        charset: process.env.DATABASE_READER_CHARSET,
+        charset: process.env.DATABASE_CHARSET,
         waitForConnections: true
     },
     mysqlReaderParamters: {
