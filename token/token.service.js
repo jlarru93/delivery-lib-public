@@ -20,16 +20,21 @@ let TokenService = class TokenService {
     }
     getUserAtributes(token) {
         var _a, _b;
-        if (!token) {
+        try {
+            if (!token) {
+                return null;
+            }
+            if ((token === null || token === void 0 ? void 0 : token.split("Bearer")[1]) == null && token.split("Bearer")[1] == '') {
+                return null;
+            }
+            const decode = (0, jwt_decode_1.default)(token);
+            const userPool = decode.iss.split("/").at(-1);
+            const userName = (_b = (_a = decode["cognito:username"]) !== null && _a !== void 0 ? _a : decode["phone_number"]) !== null && _b !== void 0 ? _b : decode["email"];
+            return this.getUserAtributesFromCognito(userName, userPool);
+        }
+        catch (error) {
             return null;
         }
-        if ((token === null || token === void 0 ? void 0 : token.split("Bearer")[1]) == null && token.split("Bearer")[1] == '') {
-            return null;
-        }
-        const decode = (0, jwt_decode_1.default)(token);
-        const userPool = decode.iss.split("/").at(-1);
-        const userName = (_b = (_a = decode["cognito:username"]) !== null && _a !== void 0 ? _a : decode["phone_number"]) !== null && _b !== void 0 ? _b : decode["email"];
-        return this.getUserAtributesFromCognito(userName, userPool);
     }
     getUserAtributesFromCognito(userName, userPool) {
         if (!userName || !userPool) {
