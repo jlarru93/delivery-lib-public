@@ -20,6 +20,7 @@ let TokenService = class TokenService {
     }
     getUserAtributes(token) {
         var _a, _b;
+        console.log("getUserAtributes.token", token);
         try {
             if (!token) {
                 return null;
