@@ -24,7 +24,7 @@ const getUserFromToken = (token) => {
         if (!token) {
             return null;
         }
-        if ((token === null || token === void 0 ? void 0 : token.split("Bearer")[1]) == null && token.split("Bearer")[1] == '') {
+        if ((token === null || token === void 0 ? void 0 : token.split("Bearer")[1]) == null || token.split("Bearer")[1] == '') {
             return null;
         }
         const decode = (0, jwt_decode_1.default)(token);
