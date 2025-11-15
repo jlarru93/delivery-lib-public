@@ -20,12 +20,23 @@ __exportStar(require("./token.service"), exports);
 const jwt_decode_1 = require("jwt-decode");
 const getUserFromToken = (token) => {
     var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+    const deft = {
+        id: -1,
+        name: "-",
+        type: "-",
+        zoneIds: "",
+        userPool: "",
+        clientId: "",
+        userName: "",
+        email: "",
+        phone_number: ""
+    };
     try {
         if (!token) {
-            return null;
+            return deft;
         }
         if ((token === null || token === void 0 ? void 0 : token.split("Bearer")[1]) == null || token.split("Bearer")[1] == '') {
-            return null;
+            return deft;
         }
         const decode = (0, jwt_decode_1.default)(token);
         const userToken = {
@@ -42,7 +53,7 @@ const getUserFromToken = (token) => {
         return userToken;
     }
     catch (error) {
-        return null;
+        return deft;
     }
 };
 exports.getUserFromToken = getUserFromToken;
