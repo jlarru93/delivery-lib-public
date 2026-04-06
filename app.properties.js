@@ -6,6 +6,7 @@ exports.default = () => ({
         user: process.env.USER_DB,
         password: process.env.PASSWORD_DB,
         database: process.env.DATABASE,
+        charset: process.env.DATABASE_CHARSET,
         waitForConnections: true
     },
     mysqlReaderParamters: {
@@ -13,6 +14,7 @@ exports.default = () => ({
         user: process.env.USER_DB_READER,
         password: process.env.PASSWORD_DB_READER,
         database: process.env.DATABASE_READER,
+        charset: process.env.DATABASE_READER_CHARSET,
         waitForConnections: true
     },
     awsConfig: {
@@ -21,8 +23,10 @@ exports.default = () => ({
         region: process.env.AWS_REGION,
         accountId: process.env.AWS_ACCOUNT_ID,
         cognito: {
-            UserPoolId: process.env.USERPOOLID_ADMIN_STORE,
+            UserPoolIdAdminStore: process.env.USERPOOLID_ADMIN_STORE,
+            UserPoolIdAgentStore: process.env.USERPOOLID_AGENT,
             UserPoolIdDiler: process.env.USERPOOLID_DILER,
+            UserPoolIdDeliveryMan: process.env.USERPOOLID_DILER,
             UserPoolDeliveryMan: process.env.USERPOOLID_DELIVERYMAN
         },
         sqs: {
@@ -56,6 +60,10 @@ exports.default = () => ({
     },
     blank_brand: {
         domain: process.env.DOMAIN_BLANK_BRAND
-    }
+    },
+    images: {
+        logo: process.env.STORE_LOGO_DEFAULT,
+        banner: process.env.STORE_BANNER_FEAULT
+    },
 });
 //# sourceMappingURL=app.properties.js.map

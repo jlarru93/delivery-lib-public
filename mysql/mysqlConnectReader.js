@@ -20,9 +20,13 @@ let MysqlConfigReader = class MysqlConfigReader {
     constructor(configService) {
         this.configService = configService;
     }
-    conn() {
+    conn(database) {
+        let configParameters = this.configService.get("mysqlParamters");
+        if (database) {
+            configParameters.database = database;
+        }
         let config = {
-            config: this.configService.get("mysqlReaderParamters"),
+            config: configParameters,
             backoff: "10",
             zombieMaxTimeout: 120,
             manageConns: true,

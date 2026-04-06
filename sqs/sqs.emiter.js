@@ -56,7 +56,7 @@ let SQSEmiter = class SQSEmiter {
             return error;
         }
     }
-    async sendSqs(name, body) {
+    async sendSqs(name, body, delaySeconds) {
         let sqs;
         const respParameter = await this.settingDynamoRepository.getParameter("SQS_DST");
         let url = this.generateUrlSqs(name);
@@ -79,10 +79,14 @@ let SQSEmiter = class SQSEmiter {
         else {
             sqs = new client_sqs_1.SQS();
         }
+        console.log("name::SQS:::", name);
+        console.log("body::SQS:::", body);
+        console.log("delaySeconds::SQS:::", delaySeconds);
         await sqs
             .sendMessage({
             QueueUrl: url,
-            MessageBody: body
+            MessageBody: body,
+            DelaySeconds: delaySeconds
         });
     }
 };

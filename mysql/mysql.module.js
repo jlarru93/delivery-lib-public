@@ -16,6 +16,7 @@ let MysqlModule = class MysqlModule {
 };
 exports.MysqlModule = MysqlModule;
 exports.MysqlModule = MysqlModule = __decorate([
+    (0, common_1.Global)(),
     (0, common_1.Module)({
         imports: [
             config_1.ConfigModule.forRoot({

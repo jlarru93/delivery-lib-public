@@ -120,7 +120,7 @@ export declare class JoiValidationPipe implements PipeTransform {
         };
     };
     constructor(schema: ObjectSchema);
-    transform(initialValue: any, _metadata: ArgumentMetadata): any;
+    transform(initialValue: any, _metadata: ArgumentMetadata | string): any;
     prepareErrorFields(joiError: Joi.ValidationError): any[];
     getErrorLimit(error: any): any;
     getErrorMessage(errorType: string, limit: any): string;

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports._SQS_LOCAL = void 0;
+exports._SQS_LOCAL = _SQS_LOCAL;
 const AWS = require("@aws-sdk/client-sqs");
 var client = null;
 function _SQS_LOCAL(mockServer) {
@@ -16,5 +16,4 @@ function _SQS_LOCAL(mockServer) {
     }
     return client;
 }
-exports._SQS_LOCAL = _SQS_LOCAL;
 //# sourceMappingURL=sqsConnect.local.js.map
