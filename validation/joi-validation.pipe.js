@@ -152,11 +152,10 @@ let JoiValidationPipe = class JoiValidationPipe {
     }
     prepareErrorFields(joiError) {
         return joiError.details.map(error => {
-            var _a, _b;
             if (error.context.key) {
                 const limit = this.getErrorLimit(error);
                 const message = this.getErrorMessage(error.type, limit);
-                let path = (_b = (_a = error === null || error === void 0 ? void 0 : error.context) === null || _a === void 0 ? void 0 : _a.label) !== null && _b !== void 0 ? _b : error.path.join(".");
+                let path = error.path.join(".");
                 return (0, builder_pattern_1.Builder)()
                     .code(common_1.HttpStatus.BAD_REQUEST)
                     .type(data_1.TypeError.warn)

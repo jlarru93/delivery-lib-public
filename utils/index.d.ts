@@ -18,11 +18,3 @@ export declare const getInfoUpdateHeaderDatalog: (key: string, valuePrevious: an
     keyNew?: undefined;
     valueNew?: undefined;
 };
-export declare const arrayToString: (array: {
-    id: number;
-    name: string;
-}[]) => string;
-export declare const validZoneId: (zoneIds: string, zone_id: number, generateID: string) => void;
-export declare function generarCodigo(range: number): string;
-export declare const arraySumValues: (array: number[]) => number;
-export declare const timeStampToZoneHour: (createdAt: number, zone?: string, dateFormatInput?: string) => any;

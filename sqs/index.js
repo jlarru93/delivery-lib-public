@@ -17,5 +17,4 @@ Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./sqs.module"), exports);
 __exportStar(require("./sqs.strategy"), exports);
 __exportStar(require("./sqs.emiter"), exports);
-__exportStar(require("./data"), exports);
 //# sourceMappingURL=index.js.map

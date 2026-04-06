@@ -4,7 +4,6 @@ declare const _default: () => {
         user: string;
         password: string;
         database: string;
-        charset: string;
         waitForConnections: boolean;
     };
     mysqlReaderParamters: {
@@ -12,7 +11,6 @@ declare const _default: () => {
         user: string;
         password: string;
         database: string;
-        charset: string;
         waitForConnections: boolean;
     };
     awsConfig: {
@@ -21,10 +19,8 @@ declare const _default: () => {
         region: string;
         accountId: string;
         cognito: {
-            UserPoolIdAdminStore: string;
-            UserPoolIdAgentStore: string;
+            UserPoolId: string;
             UserPoolIdDiler: string;
-            UserPoolIdDeliveryMan: string;
             UserPoolDeliveryMan: string;
         };
         sqs: {
@@ -58,10 +54,6 @@ declare const _default: () => {
     };
     blank_brand: {
         domain: string;
-    };
-    images: {
-        logo: string;
-        banner: string;
     };
 };
 export default _default;

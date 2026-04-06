@@ -9,5 +9,5 @@ export declare class SQSEmiter {
     constructor(configService: ConfigService, settingDynamoRepository: SettingDynamoRepository);
     emit(body: string, url: string): Promise<void>;
     private generateUrlSqs;
-    sendSqs(name: string, body: string, delaySeconds?: number): Promise<void>;
+    sendSqs(name: string, body: string): Promise<void>;
 }

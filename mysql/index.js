@@ -17,6 +17,4 @@ Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./mysql.module"), exports);
 __exportStar(require("./mysqlConnectReader"), exports);
 __exportStar(require("./mysqlConnectWriter"), exports);
-__exportStar(require("./QueryBuilder"), exports);
-__exportStar(require("./data"), exports);
 //# sourceMappingURL=index.js.map

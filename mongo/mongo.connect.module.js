@@ -13,7 +13,6 @@ let MongoConnectModule = class MongoConnectModule {
 };
 exports.MongoConnectModule = MongoConnectModule;
 exports.MongoConnectModule = MongoConnectModule = __decorate([
-    (0, common_1.Global)(),
     (0, common_1.Module)({
         imports: [
             mongoose_1.MongooseModule.forRoot(process.env.MONGO_PROTOCOL + "://" + process.env.MONGO_DATABASE + ":" + process.env.MONGO_PASWWORD + "@" + process.env.MONGO_CLUSTER, {
